@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cee | Streetwear</title>
+  <meta name="description" content="Cee clothing store. New collection, sweatshirts, jackets, pants and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body>
+  <div class="announce">
+    <span>Free shipping on orders over EGP 2,000</span>
+    <span class="dot">•</span>
+    <span>New collection is live</span>
+  </div>
+
+  <header class="header">
+    <div class="container header__row">
+      <button class="icon-btn menu-btn" aria-label="Open menu" data-open="menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#" class="logo" aria-label="Cee home">
+        <img src="assets/logo.webp" alt="" class="logo-img">
+        <span class="logo__text">CEE</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#top">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" data-open="cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/logo.webp" alt="" class="hero__bg logo-img" aria-hidden="true">
+      <div class="container hero__content">
+        <p class="eyebrow">New collection · Winter 26</p>
+        <h1 class="hero__title">Made in grey.<br>Worn in black.</h1>
+        <p class="hero__sub">Heavyweight essentials built for the street.</p>
+        <div class="hero__actions">
+          <a href="#shop" class="btn btn--light">Shop now</a>
+          <a href="#collections" class="btn btn--ghost">View collections</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>CEE — BUILT DIFFERENT</span><span>★</span>
+        <span>WEAR THE SILENCE</span><span>★</span>
+        <span>CEE — BUILT DIFFERENT</span><span>★</span>
+        <span>WEAR THE SILENCE</span><span>★</span>
+        <span>CEE — BUILT DIFFERENT</span><span>★</span>
+        <span>WEAR THE SILENCE</span><span>★</span>
+      </div>
+    </div>
+
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">In trend</p>
+            <h2 class="section__title">New collection</h2>
+          </div>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Browse</p>
+            <h2 class="section__title">Shop by collection</h2>
+          </div>
+        </div>
+        <div class="collections" id="collectionGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="about">
+      <div class="container about">
+        <h2 class="about__title">CEE IS FOR THOSE WHO DON'T NEED TO SHOUT.</h2>
+        <p>Every piece is designed in monochrome, cut from heavy cotton and made to last. Fewer things, better made.</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container features__grid">
+        <div class="feature"><strong>Fast delivery</strong><span>All over Egypt in 2–5 days</span></div>
+        <div class="feature"><strong>Cash on delivery</strong><span>Pay when your order arrives</span></div>
+        <div class="feature"><strong>Easy exchange</strong><span>Within 14 days</span></div>
+        <div class="feature"><strong>Premium cotton</strong><span>Heavyweight fabrics</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div>
+        <div class="logo"><img src="assets/logo.webp" alt="" class="logo-img logo-img--lg"><span class="logo__text logo__text--lg">CEE</span></div>
+        <p class="muted">Streetwear in black and grey.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop">New collection</a>
+        <a href="#collections">Collections</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+200000000000">+20 000 000 0000</a>
+        <a href="mailto:hello@cee.example">hello@cee.example</a>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+      <form class="newsletter" onsubmit="event.preventDefault(); this.reset(); this.querySelector('button').textContent='Subscribed';">
+        <h4>Get fresh drops</h4>
+        <div class="newsletter__row">
+          <input type="email" required placeholder="Your email">
+          <button class="btn btn--light" type="submit">Join</button>
+        </div>
+      </form>
+    </div>
+    <div class="container footer__bottom">© <span id="year"></span> Cee. All rights reserved.</div>
+  </footer>
+
+  <!-- Mobile menu -->
+  <aside class="drawer drawer--left" id="menu" aria-hidden="true">
+    <div class="drawer__head">
+      <div class="logo"><img src="assets/logo.webp" alt="" class="logo-img"><span class="logo__text">CEE</span></div>
+      <button class="icon-btn" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="drawer__nav">
+      <a href="#top" data-close>Home</a>
+      <a href="#shop" data-close>Shop</a>
+      <a href="#collections" data-close>Collections</a>
+      <a href="#about" data-close>About</a>
+      <a href="#contact" data-close>Contact</a>
+    </nav>
+    <div class="drawer__social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Facebook</a>
+    </div>
+  </aside>
+
+  <!-- Product quick view -->
+  <div class="modal" id="product" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true">
+      <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="modal__body" id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <aside class="drawer drawer--right" id="cart" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Your cart</h3>
+      <button class="icon-btn" data-close aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart__items" id="cartItems"></div>
+    <div class="cart__foot">
+      <div class="cart__total"><span>Total</span><strong id="cartTotal">EGP 0.00</strong></div>
+      <button class="btn btn--light btn--block" id="checkoutBtn">Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="products.js?v=23"></script>
+  <script src="app.js?v=23"></script>
+</body>
+</html>
