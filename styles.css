@@ -260,3 +260,20 @@ html, body { overflow-x: clip; }
 .pd__media img[src$=".png"] { filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; } }
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Checkout */
+.modal__box--narrow { width: min(480px, 100%); }
+.co { padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.co__title { font-family: var(--head); font-weight: 400; font-size: 30px; text-transform: uppercase; }
+.co__summary { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.co__summary div { display: flex; justify-content: space-between; gap: 12px; }
+.co__summary .co__total { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; font-weight: 700; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.field input, .field textarea { width: 100%; padding: 12px 14px; background: var(--black); border: 1px solid var(--line); border-radius: var(--radius); color: var(--white); font: inherit; font-size: 16px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--grey); }
+.field.is-bad input, .field.is-bad textarea { border-color: #d46a6a; }
+.co__error { color: #e08a8a; font-size: 14px; }
+.co__demo { font-size: 13px; color: #e0c27a; border: 1px dashed #6b5a2b; border-radius: var(--radius); padding: 8px 10px; }
+.co--done { text-align: center; padding: 48px 24px; }
+[hidden] { display: none !important; }

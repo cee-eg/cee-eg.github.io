@@ -4,7 +4,8 @@
 
 const STORE = {
   currency: "EGP",
-  whatsapp: "200000000000", // your WhatsApp number with country code, no + or spaces
+  whatsapp: "200000000000", // your WhatsApp number with country code, no + or spaces (chat button only)
+  orderEndpoint: "", // where orders are sent (Formspree or Google Apps Script URL). Empty = demo mode
 };
 
 const COLLECTIONS = [

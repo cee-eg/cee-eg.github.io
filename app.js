@@ -153,12 +153,57 @@
     const lines = cart.map((l) => ({ ...l, p: PRODUCTS.find((p) => p.id === l.id) })).filter((l) => l.p);
     if (!lines.length) return;
     const total = lines.reduce((n, l) => n + l.qty * l.p.price, 0);
-    const text = [
-      "Hi Cee, I'd like to order:",
-      ...lines.map((l) => `- ${l.p.name} (${[l.size, l.color].filter(Boolean).join(" / ")}) x${l.qty} = ${money(l.qty * l.p.price)}`),
-      `Total: ${money(total)}`,
-    ].join("\n");
-    window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    $("#coSummary").innerHTML =
+      lines.map((l) => `<div><span>${esc(l.p.name)} (${[l.size, l.color].filter(Boolean).map(esc).join(" / ")}) x${l.qty}</span><span>${money(l.qty * l.p.price)}</span></div>`).join("") +
+      `<div class="co__total"><span>Total</span><span>${money(total)}</span></div>`;
+    $("#coDemo").hidden = !!STORE.orderEndpoint;
+    $("#coError").hidden = true;
+    $("#coForm").hidden = false;
+    $("#coDone").hidden = true;
+    open("checkout");
+  }
+
+  async function submitOrder(e) {
+    e.preventDefault();
+    const form = e.target;
+    let ok = true;
+    form.querySelectorAll("input[required], textarea[required]").forEach((f) => {
+      const bad = !f.value.trim() || (f.name === "phone" && !/^[0-9+\s-]{8,}$/.test(f.value.trim()));
+      f.closest(".field").classList.toggle("is-bad", bad);
+      if (bad) ok = false;
+    });
+    const err = $("#coError");
+    if (!ok) { err.textContent = "Please fill in the highlighted fields."; err.hidden = false; return; }
+    err.hidden = true;
+    const lines = cart.map((l) => ({ ...l, p: PRODUCTS.find((p) => p.id === l.id) })).filter((l) => l.p);
+    const order = {
+      ref: "CEE-" + Date.now().toString(36).toUpperCase(),
+      createdAt: new Date().toISOString(),
+      customer: Object.fromEntries(new FormData(form).entries()),
+      items: lines.map((l) => ({ name: l.p.name, size: l.size, color: l.color, qty: l.qty, price: l.p.price })),
+      total: lines.reduce((n, l) => n + l.qty * l.p.price, 0),
+      currency: STORE.currency,
+      payment: "Cash on delivery",
+    };
+    const btn = $("#coSubmit");
+    btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      if (STORE.orderEndpoint) {
+        const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order) });
+        if (!r.ok) throw new Error("bad response");
+      } else {
+        try { const all = JSON.parse(localStorage.getItem("cee-orders")) || []; all.push(order); localStorage.setItem("cee-orders", JSON.stringify(all)); } catch (x) {}
+      }
+      cart = []; save(); renderCart();
+      $("#coRef").textContent = "Order number: " + order.ref;
+      form.hidden = true; form.reset();
+      $("#coDone").hidden = false;
+    } catch (x) {
+      err.textContent = "Could not send your order. Please try again.";
+      err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = "Place order · Cash on delivery";
+    }
   }
 
   let toastTimer;
@@ -200,6 +245,7 @@
   overlay.addEventListener("click", closeAll);
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
   $("#checkoutBtn").addEventListener("click", checkout);
+  $("#coForm").addEventListener("submit", submitOrder);
   $("#year").textContent = new Date().getFullYear();
   $("#waFloat").href = `https://wa.me/${STORE.whatsapp}`;
 

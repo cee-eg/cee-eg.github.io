@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <div class="announce">
@@ -167,6 +167,31 @@
     </div>
   </div>
 
+  <!-- Checkout -->
+  <div class="modal" id="checkout" aria-hidden="true">
+    <div class="modal__box modal__box--narrow" role="dialog" aria-modal="true">
+      <button class="icon-btn modal__close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <form class="co" id="coForm" novalidate>
+        <h2 class="co__title">Checkout</h2>
+        <p class="co__demo" id="coDemo" hidden>Demo mode: orders are not being sent yet.</p>
+        <div class="co__summary" id="coSummary"></div>
+        <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+        <label class="field"><span>Phone</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+        <label class="field"><span>City / Governorate</span><input name="city" required autocomplete="address-level1"></label>
+        <label class="field"><span>Address</span><textarea name="address" required rows="2" autocomplete="street-address"></textarea></label>
+        <label class="field"><span>Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
+        <p class="co__error" id="coError" hidden></p>
+        <button class="btn btn--light btn--block" id="coSubmit" type="submit">Place order · Cash on delivery</button>
+      </form>
+      <div class="co co--done" id="coDone" hidden>
+        <h2 class="co__title">Order received</h2>
+        <p>Thank you. We will call you to confirm your order.</p>
+        <p class="muted" id="coRef"></p>
+        <button class="btn btn--light btn--block" data-close>Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Cart -->
   <aside class="drawer drawer--right" id="cart" aria-hidden="true">
     <div class="drawer__head">
@@ -176,7 +201,7 @@
     <div class="cart__items" id="cartItems"></div>
     <div class="cart__foot">
       <div class="cart__total"><span>Total</span><strong id="cartTotal">EGP 0.00</strong></div>
-      <button class="btn btn--light btn--block" id="checkoutBtn">Order on WhatsApp</button>
+      <button class="btn btn--light btn--block" id="checkoutBtn">Checkout</button>
     </div>
   </aside>
 
@@ -187,7 +212,7 @@
   <div class="overlay" id="overlay"></div>
   <div class="toast" id="toast"></div>
 
-  <script src="products.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="products.js?v=25"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
