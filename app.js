@@ -189,7 +189,22 @@
     btn.disabled = true; btn.textContent = "Sending...";
     try {
       if (STORE.orderEndpoint) {
-        const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order) });
+        const c = order.customer;
+        const flat = {
+          _subject: `New Cee order ${order.ref} - ${order.total} ${order.currency}`,
+          _template: "table",
+          _captcha: "false",
+          order: order.ref,
+          name: c.name,
+          phone: c.phone,
+          city: c.city,
+          address: c.address,
+          notes: c.notes || "-",
+          items: order.items.map((i) => `${i.name} (${[i.size, i.color].filter(Boolean).join(" / ")}) x${i.qty}`).join(" | "),
+          total: `${order.total} ${order.currency}`,
+          payment: order.payment,
+        };
+        const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(flat) });
         if (!r.ok) throw new Error("bad response");
       } else {
         try { const all = JSON.parse(localStorage.getItem("cee-orders")) || []; all.push(order); localStorage.setItem("cee-orders", JSON.stringify(all)); } catch (x) {}
