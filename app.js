@@ -189,12 +189,8 @@
     btn.disabled = true; btn.textContent = "Sending...";
     try {
       if (STORE.orderEndpoint) {
-        if (/script\.google\.com/.test(STORE.orderEndpoint)) {
-          await fetch(STORE.orderEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
-        } else {
-          const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order) });
-          if (!r.ok) throw new Error("bad response");
-        }
+        const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order) });
+        if (!r.ok) throw new Error("bad response");
       } else {
         try { const all = JSON.parse(localStorage.getItem("cee-orders")) || []; all.push(order); localStorage.setItem("cee-orders", JSON.stringify(all)); } catch (x) {}
       }
