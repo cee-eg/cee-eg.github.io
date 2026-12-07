@@ -139,7 +139,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* Footer */
 .footer { background: var(--ink); padding-top: 56px; }
 .footer__grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) { .footer__grid { grid-template-columns: 1.2fr 1fr 1fr 1.4fr; } }
+@media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; } }
+@media (min-width: 1100px) { .footer__grid { grid-template-columns: minmax(260px, 1.2fr) 1fr 1fr minmax(280px, 1.4fr); gap: 32px 48px; } }
 .footer h4 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; font-weight: 600; }
 .footer a { display: block; font-size: 14px; color: var(--grey-light); margin-bottom: 8px; }
 .footer a:hover { color: var(--white); }
@@ -277,3 +278,5 @@ html, body { overflow-x: clip; }
 .co__demo { font-size: 13px; color: #e0c27a; border: 1px dashed #6b5a2b; border-radius: var(--radius); padding: 8px 10px; }
 .co--done { text-align: center; padding: 48px 24px; }
 [hidden] { display: none !important; }
+
+.footer .logo { flex-wrap: nowrap; white-space: nowrap; }
