@@ -197,9 +197,9 @@
       if (STORE.orderEndpoint) {
         const c = order.customer;
         const flat = {
-          _subject: `New Cee order ${order.ref} - ${order.total} ${order.currency}`,
-          _template: "table",
-          _captcha: "false",
+          access_key: STORE.accessKey,
+          subject: `New Cee order ${order.ref} - ${order.total} ${order.currency}`,
+          from_name: "Cee Store",
           order: order.ref,
           name: c.name,
           phone: c.phone,
@@ -211,8 +211,10 @@
           total: `${order.total} ${order.currency}`,
           payment: order.payment,
         };
+        if (c.email) flat.email = c.email;
         const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(flat) });
-        if (!r.ok) throw new Error("bad response");
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || res.success === false) throw new Error("bad response");
       } else {
         try { const all = JSON.parse(localStorage.getItem("cee-orders")) || []; all.push(order); localStorage.setItem("cee-orders", JSON.stringify(all)); } catch (x) {}
       }

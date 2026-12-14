@@ -5,7 +5,8 @@
 const STORE = {
   currency: "EGP",
   whatsapp: "200000000000", // your WhatsApp number with country code, no + or spaces (chat button only)
-  orderEndpoint: "https://formsubmit.co/ajax/yousefmazika428@gmail.com", // where orders are sent (email form service URL). Empty = demo mode
+  orderEndpoint: "https://api.web3forms.com/submit", // where orders are sent. Empty = demo mode
+  accessKey: "1fe811ad-65d2-411e-b7e5-6ee3986920ed", // Web3Forms access key (public by design)
 };
 
 const COLLECTIONS = [
