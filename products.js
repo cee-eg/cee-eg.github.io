@@ -22,7 +22,7 @@ const PRODUCTS = [
     name: "Camo Lion Tee — Black",
     collection: "tshirts",
     fit: "Boxy fit",
-    price: 750, // placeholder price
+    price: 699,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["Black"],
@@ -35,7 +35,7 @@ const PRODUCTS = [
     name: "Camo Lion Tee — White",
     collection: "tshirts",
     fit: "Boxy fit",
-    price: 750, // placeholder price
+    price: 699,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["White"],
@@ -47,7 +47,7 @@ const PRODUCTS = [
     id: 3,
     name: "Core Sweatpants — Black",
     collection: "sweatpants",
-    price: 900, // placeholder price
+    price: 649,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["Black"],
@@ -59,7 +59,7 @@ const PRODUCTS = [
     id: 4,
     name: "Core Sweatpants — Grey",
     collection: "sweatpants",
-    price: 900, // placeholder price
+    price: 649,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["Grey"],
@@ -72,7 +72,7 @@ const PRODUCTS = [
     name: "Core Hoodie — Black",
     collection: "hoodies",
     fit: "Boxy fit",
-    price: 1200, // placeholder price
+    price: 799,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["Black"],
@@ -85,7 +85,7 @@ const PRODUCTS = [
     name: "Core Hoodie — Grey",
     collection: "hoodies",
     fit: "Boxy fit",
-    price: 1200, // placeholder price
+    price: 799,
     oldPrice: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: ["Grey"],
