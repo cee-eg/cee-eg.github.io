@@ -139,8 +139,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* Footer */
 .footer { background: var(--ink); padding-top: 56px; }
 .footer__grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; } }
-@media (min-width: 1100px) { .footer__grid { grid-template-columns: minmax(260px, 1.2fr) 1fr 1fr minmax(280px, 1.4fr); gap: 32px 48px; } }
+@media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; } }
+@media (min-width: 1100px) { .footer__grid { grid-template-columns: minmax(260px, 1.2fr) 1fr minmax(280px, 1.4fr); gap: 32px 48px; } }
 .footer h4 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; font-weight: 600; }
 .footer a { display: block; font-size: 14px; color: var(--grey-light); margin-bottom: 8px; }
 .footer a:hover { color: var(--white); }
@@ -205,9 +205,6 @@ body.no-scroll { overflow: hidden; }
 html, body { overflow-x: clip; }
 
 /* WhatsApp button */
-.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 35; width: 52px; height: 52px; border-radius: 50%; background: var(--white); color: var(--black); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); transition: transform .2s; }
-.wa-float:hover { transform: scale(1.06); }
-.wa-float svg { width: 26px; height: 26px; fill: currentColor; stroke: none; }
 
 .drawer__social { display: flex; gap: 20px; padding: 20px; margin-top: auto; border-top: 1px solid var(--line); font-size: 13px; color: var(--grey-light); }
 
@@ -246,7 +243,6 @@ html, body { overflow-x: clip; }
   .pd__info [data-add] { position: sticky; bottom: 0; margin: 0 -16px; width: calc(100% + 32px); border-radius: 0; height: 56px; }
   .drawer--right { width: 100%; }
   .cart__foot { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
-  .wa-float { right: 12px; bottom: 12px; width: 48px; height: 48px; }
 }
 
 
@@ -280,3 +276,6 @@ html, body { overflow-x: clip; }
 [hidden] { display: none !important; }
 
 .footer .logo { flex-wrap: nowrap; white-space: nowrap; }
+
+.fit { display: inline-block; margin-top: 6px; padding: 3px 9px; border: 1px solid var(--line, #3a3a3a); border-radius: 999px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+#shop .card .fit { display: table; margin-left: auto; margin-right: auto; }

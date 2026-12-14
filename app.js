@@ -36,6 +36,7 @@
           <button class="card__quick" data-view="${p.id}">Quick add</button>
         </div>
         <a href="#" class="card__name" data-view="${p.id}">${esc(p.name)}</a>
+        ${p.fit ? `<span class="fit">${esc(p.fit)}</span>` : ""}
         <div class="card__price">${priceHtml(p)}</div>
       </article>`
       )
@@ -100,6 +101,7 @@
       <div class="pd__info">
         <h2 class="pd__name">${esc(p.name)}</h2>
         <div class="pd__price">${priceHtml(p)}</div>
+        ${p.fit ? `<span class="fit">${esc(p.fit)}</span>` : ""}
         ${opts("Size", "size", p.sizes)}
         ${opts("Color", "color", p.colors)}
         <button class="btn btn--light btn--block" data-add="${p.id}">Add to cart</button>
@@ -172,6 +174,10 @@
       f.closest(".field").classList.toggle("is-bad", bad);
       if (bad) ok = false;
     });
+    const em = form.querySelector('[name="email"]');
+    const emBad = !!em.value.trim() && !/^\S+@\S+\.\S+$/.test(em.value.trim());
+    em.closest(".field").classList.toggle("is-bad", emBad);
+    if (emBad) ok = false;
     const err = $("#coError");
     if (!ok) { err.textContent = "Please fill in the highlighted fields."; err.hidden = false; return; }
     err.hidden = true;
@@ -197,6 +203,7 @@
           order: order.ref,
           name: c.name,
           phone: c.phone,
+          customer_email: c.email || "-",
           city: c.city,
           address: c.address,
           notes: c.notes || "-",
@@ -262,7 +269,6 @@
   $("#checkoutBtn").addEventListener("click", checkout);
   $("#coForm").addEventListener("submit", submitOrder);
   $("#year").textContent = new Date().getFullYear();
-  $("#waFloat").href = `https://wa.me/${STORE.whatsapp}`;
 
   renderFilters();
   renderProducts();

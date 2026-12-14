@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
   <div class="announce">
@@ -118,16 +118,6 @@
         <a href="#shop">New collection</a>
         <a href="#collections">Collections</a>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="tel:+200000000000">+20 000 000 0000</a>
-        <a href="mailto:hello@cee.example">hello@cee.example</a>
-        <div class="socials">
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="TikTok">TikTok</a>
-          <a href="#" aria-label="Facebook">Facebook</a>
-        </div>
-      </div>
       <form class="newsletter" onsubmit="event.preventDefault(); this.reset(); this.querySelector('button').textContent='Subscribed';">
         <h4>Get fresh drops</h4>
         <div class="newsletter__row">
@@ -152,11 +142,6 @@
       <a href="#about" data-close>About</a>
       <a href="#contact" data-close>Contact</a>
     </nav>
-    <div class="drawer__social">
-      <a href="#">Instagram</a>
-      <a href="#">TikTok</a>
-      <a href="#">Facebook</a>
-    </div>
   </aside>
 
   <!-- Product quick view -->
@@ -177,6 +162,7 @@
         <div class="co__summary" id="coSummary"></div>
         <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
         <label class="field"><span>Phone</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+        <label class="field"><span>Email (optional)</span><input name="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
         <label class="field"><span>City / Governorate</span><input name="city" required autocomplete="address-level1"></label>
         <label class="field"><span>Address</span><textarea name="address" required rows="2" autocomplete="street-address"></textarea></label>
         <label class="field"><span>Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
@@ -205,14 +191,11 @@
     </div>
   </aside>
 
-  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-  </a>
 
   <div class="overlay" id="overlay"></div>
   <div class="toast" id="toast"></div>
 
-  <script src="products.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="products.js?v=41"></script>
+  <script src="app.js?v=41"></script>
 </body>
 </html>
