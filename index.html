@@ -130,10 +130,10 @@
         <a href="#shop">New collection</a>
         <a href="#collections">Collections</a>
       </div>
-      <form class="newsletter" onsubmit="event.preventDefault(); this.reset(); this.querySelector('button').textContent='Subscribed';">
+      <form class="newsletter" id="newsletter">
         <h4>Get fresh drops</h4>
         <div class="newsletter__row">
-          <input type="email" required placeholder="Your email">
+          <input type="email" name="email" required placeholder="Your email">
           <button class="btn btn--light" type="submit">Join</button>
         </div>
       </form>
@@ -208,6 +208,6 @@
   <div class="toast" id="toast"></div>
 
   <script src="products.js?v=45"></script>
-  <script src="app.js?v=45"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>

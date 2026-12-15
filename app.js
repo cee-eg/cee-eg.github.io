@@ -165,6 +165,22 @@
     open("checkout");
   }
 
+  async function subscribe(e) {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector("button");
+    const email = form.email.value.trim();
+    btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      const r = await fetch(STORE.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: STORE.accessKey, subject: "New Cee subscriber", from_name: "Cee Store", email }) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || res.success === false) throw new Error("bad response");
+      form.reset(); btn.textContent = "Subscribed";
+    } catch (x) {
+      btn.textContent = "Try again";
+    }
+    btn.disabled = false;
+  }
+
   async function submitOrder(e) {
     e.preventDefault();
     const form = e.target;
@@ -270,6 +286,7 @@
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
   $("#checkoutBtn").addEventListener("click", checkout);
   $("#coForm").addEventListener("submit", submitOrder);
+  $("#newsletter").addEventListener("submit", subscribe);
   $("#year").textContent = new Date().getFullYear();
 
   renderFilters();
