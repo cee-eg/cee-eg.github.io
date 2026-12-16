@@ -1,6 +1,6 @@
 # Cee
 
-> Egyptian streetwear brand (black and grey). Online store: https://yousefmohamed77-cyber.github.io/cee.eg/
+> Egyptian streetwear brand (black and grey). Online store: https://cee-eg.github.io/
 
 ## Products
 - Camo Lion Tee — Black: EGP 699, Boxy fit T-shirt, sizes S-XXL
