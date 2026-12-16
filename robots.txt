@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://cee-eg.netlify.app/sitemap.xml
+Sitemap: https://yousefmohamed77-cyber.github.io/cee.eg/sitemap.xml
